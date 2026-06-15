@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android TV manifest overlay.
+  Authored by the Polyphase Android TV build-target addon. Substituted into
+  app/src/main/AndroidManifest.xml at build time by Scripts/build-android-tv.sh.
+
+  Source baseline: engine's Standalone/Android/app/src/main/AndroidManifest.xml.
+  TV-specific deltas:
+    - uses-feature touchscreen           required="false"  (TV navigation is D-pad / remote first)
+    - uses-feature android.software.leanback required="false"  (declared but not required so the APK
+                                                                 also installs on phones/tablets)
+    - additional uses-feature entries for hardware typically absent on TV boxes
+    - intent-filter adds LEANBACK_LAUNCHER category alongside LAUNCHER
+    - application + activity declare android:banner="@drawable/tv_banner"
+
+  Tokens (substituted by the build script):
+    @@APPLICATION_ID@@   the per-profile applicationId (also propagated into build.gradle)
+    @@APP_LABEL@@        the per-profile launcher label (also propagated into res/values/strings.xml's app_name)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- TV hardware-feature declarations. All marked required="false" so the
+         APK also installs on phones/tablets/Chromebooks. The leanback feature
+         is what Google's Android TV launcher uses to identify "TV apps" for
+         the Apps row, even though we don't require it. -->
+    <uses-feature android:name="android.hardware.touchscreen"        android:required="false" />
+    <uses-feature android:name="android.software.leanback"           android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch"          android:required="false" />
+    <uses-feature android:name="android.hardware.telephony"          android:required="false" />
+    <uses-feature android:name="android.hardware.camera"             android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus"   android:required="false" />
+    <uses-feature android:name="android.hardware.nfc"                android:required="false" />
+    <uses-feature android:name="android.hardware.location"           android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps"       android:required="false" />
+    <uses-feature android:name="android.hardware.location.network"   android:required="false" />
+    <uses-feature android:name="android.hardware.microphone"         android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass"     android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait"    android:required="false" />
+    <uses-feature android:name="android.hardware.screen.landscape"   android:required="true"  />
+
+    <!-- Mirrors engine baseline -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Standalone"
+        android:hasCode="true"
+        android:banner="@drawable/tv_banner"
+        tools:targetApi="31">
+
+        <activity
+            android:name="com.you.appname.PolyphaseActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:banner="@drawable/tv_banner"
+            android:exported="true">
+
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="standalone" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <!-- Both categories so the APK shows up on both Android TV
+                     (Leanback) launchers AND the regular phone/tablet launcher
+                     when sideloaded onto a non-TV device. -->
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Mirrors engine baseline: AndroidX Startup is disabled to keep
+             cold-start lean. The runtime initialises everything from C++. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="remove" />
+    </application>
+
+</manifest>

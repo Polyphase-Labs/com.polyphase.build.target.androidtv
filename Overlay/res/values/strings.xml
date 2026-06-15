@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Overrides the engine template's strings.xml so the Leanback launcher tile
+  shows the per-profile App Label instead of the engine-side default. Token
+  @@APP_LABEL@@ is substituted by Scripts/build-android-tv.sh.
+-->
+<resources>
+    <string name="app_name">@@APP_LABEL@@</string>
+</resources>

@@ -1,0 +1,22 @@
+{
+    "name": "com.polyphase.build.target.androidtv",
+    "author": "Justin Jaro",
+    "description": "Adds a 'Android TV' build target to the Polyphase editor. Stages the engine's Standalone/Android project into Intermediate/BuildTargets/AndroidTV/, applies an Android TV manifest overlay (LEANBACK_LAUNCHER category, touchscreen marked not required, leanback feature, TV banner), patches build.gradle (applicationId, namespace, versionCode, versionName, min/target/compileSdk), invokes `gradlew assembleRelease` natively, and copies the resulting APK to <project>/Build/AndroidTV/. Optionally installs and launches on an attached Android TV device or emulator via adb.",
+    "version": "0.1.0",
+    "native": {
+        "target": "editor",
+        "sourceDir": "Source",
+        "binaryName": "com.polyphase.build.target.androidtv",
+        "entrySymbol": "PolyphasePlugin_GetDesc",
+        "apiVersion": 4,
+        "resolveMode": "source",
+        "buildTargets": [
+            {
+                "id": "polyphase.androidtv",
+                "displayName": "Android TV",
+                "category": "Android"
+            }
+        ],
+        "binaries": []
+    }
+}

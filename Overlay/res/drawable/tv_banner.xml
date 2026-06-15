@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Placeholder Android TV launcher banner.
+
+  Android TV requires a 16:9 banner (Google's published baseline is 320x180
+  xhdpi, but any 16:9 ratio works). This vector drawable is the fallback the
+  Polyphase Android TV build target ships when the user hasn't pointed
+  Target Options > "TV Banner Path" at a real banner asset.
+
+  Layout: dark slate background with a Polyphase-purple accent bar and the
+  letters "POLY TV" centered. Replace with a per-project PNG via the
+  TV Banner Path profile option for shipping builds. The build script
+  removes this XML when a PNG is staged into res/drawable-nodpi/ to keep
+  Android Gradle Plugin from raising a duplicate-resource error.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#1E1B2E"
+        android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
+
+    <!-- Accent bar (Polyphase purple) -->
+    <path
+        android:fillColor="#7E5BEF"
+        android:pathData="M0,150 L320,150 L320,180 L0,180 Z" />
+
+    <!-- Top stripe (cyan) -->
+    <path
+        android:fillColor="#27E0D5"
+        android:pathData="M0,0 L320,0 L320,8 L0,8 Z" />
+
+    <!-- "P" glyph (left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,55 L70,130 L90,130 L90,105 L110,105 C124,105 132,95 132,80 C132,65 124,55 110,55 Z M90,72 L106,72 C111,72 114,75 114,80 C114,85 111,88 106,88 L90,88 Z" />
+
+    <!-- "TV" glyph (right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M165,55 L235,55 L235,72 L210,72 L210,130 L190,130 L190,72 L165,72 Z" />
+    <path
+        android:fillColor="#27E0D5"
+        android:pathData="M240,55 L260,55 L268,108 L276,55 L296,55 L282,130 L254,130 Z" />
+</vector>
